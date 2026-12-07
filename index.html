@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân tích cảm xúc văn bản</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">MACHINE LEARNING · SENTIMENT140</div>
+      <h1>Phân tích cảm xúc văn bản</h1>
+      <p class="subtitle">Nhập một câu đánh giá bằng tiếng Anh để hệ thống dự đoán cảm xúc.</p>
+    </header>
+
+    <section class="panel">
+      <form method="POST">
+        <label for="review">Nội dung cần phân tích</label>
+        <textarea id="review" name="review" rows="5"
+          placeholder="Ví dụ: This product is amazing and very good...">{{ original_text }}</textarea>
+        <button type="submit">Phân tích cảm xúc</button>
+      </form>
+
+      {% if error %}
+        <div class="notice error">{{ error }}</div>
+      {% endif %}
+
+      {% if result %}
+        <div class="result {{ result.class }}">
+          <div class="result-caption">KẾT QUẢ DỰ ĐOÁN</div>
+          <div class="result-label">{{ result.label }}</div>
+          <p>{{ result.description }}</p>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="examples">
+      <h2>Ví dụ thử nghiệm</h2>
+      <div class="example"><span class="dot green"></span> “I really love this service” <small>Tích cực</small></div>
+      <div class="example"><span class="dot red"></span> “This is the worst experience ever” <small>Tiêu cực</small></div>
+    </section>
+
+    <footer>Đề tài: Ứng dụng học máy phân tích cảm xúc người dùng cấp độ câu</footer>
+  </main>
+</body>
+</html>
